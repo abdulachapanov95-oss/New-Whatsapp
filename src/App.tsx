@@ -98,6 +98,7 @@ export default function App() {
           <div className="profile-copy"><strong>Мой профиль</strong><span>На связи</span></div>
           <button className="icon-button" aria-label="Настройки"><Settings size={18} /></button>
         </div>
+        <button className="games-shortcut" onClick={() => { setGamesOpen(true); setGame("menu"); setMobileChat(true); }}><Gamepad2 size={18} /><span><strong>Игры</strong><small>Открыть игровую комнату</small></span><span className="games-shortcut-arrow">→</span></button>
         <div className="search-wrap"><Search size={17} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Поиск чатов..." /><kbd>⌘ K</kbd></div>
         <div className="section-heading"><span>СООБЩЕНИЯ</span><button className="text-button">Все чаты</button></div>
         <nav className="chat-list">
@@ -109,7 +110,7 @@ export default function App() {
           ))}
           {visibleChats.length === 0 && <p className="empty-search">Ничего не найдено</p>}
         </nav>
-        <footer className="sidebar-footer"><button onClick={() => { setGamesOpen(true); setGame("menu"); setMobileChat(true); }}><Gamepad2 size={17} /> Игры</button><button><Users size={17} /> Контакты</button><button><Bell size={17} /> Уведомления</button></footer>
+        <footer className="sidebar-footer"><button><Users size={17} /> Контакты</button><button><Bell size={17} /> Уведомления</button></footer>
       </aside>
 
       <section className={`conversation ${mobileChat ? "conversation-visible" : ""}`}>
