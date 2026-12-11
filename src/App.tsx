@@ -147,6 +147,7 @@ export default function App() {
           <button type="button" className="icon-button emoji-button" aria-label="Эмодзи"><Smile size={20} /></button>
           <button type="submit" className="send-button" aria-label="Отправить"><Send size={17} /></button>
         </form>
+        </>}
       </section>
       <aside className="details-panel"><div className="details-top"><span>ИНФОРМАЦИЯ</span><button className="icon-button"><X size={18} /></button></div><div className={`avatar avatar-xl avatar-${activeChat.color}`}>{activeChat.initials}</div><h2>{activeChat.name}</h2><p>{activeChat.online ? "В сети" : "Профиль контакта"}</p><div className="detail-divider" /><div className="detail-item"><span>Тип чата</span><strong>{activeChat.group ? "Групповой" : "Личный"}</strong></div><div className="detail-item"><span>Уведомления</span><strong>Включены</strong></div><div className="detail-note">Это начальная версия интерфейса. Подключение аккаунтов и серверной синхронизации добавим следующим этапом.</div></aside>
     </main>
