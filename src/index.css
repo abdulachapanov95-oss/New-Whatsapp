@@ -55,3 +55,35 @@ button{color:inherit;cursor:pointer}
 .mobile-back{display:none}
 @media(max-width:1050px){.app-shell{grid-template-columns:285px minmax(0,1fr)}.details-panel{display:none}}
 @media(max-width:650px){.app-shell{display:block;min-height:100dvh;height:100dvh}.sidebar{height:100%;width:100%}.sidebar-hidden{display:none}.conversation{display:none;height:100%;width:100%}.conversation-visible{display:flex}.mobile-back{display:grid}.conversation-header{padding:0 12px;gap:8px}.conversation-actions{gap:1px}.message-area{padding:22px 4%}.composer{margin:0 3% 12px}.bubble{max-width:85%}.sidebar-footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+
+
+.games-page{height:100%;overflow:auto;padding:42px clamp(20px,5vw,68px);background:radial-gradient(ellipse at 50% 0%,#28203e 0%,#15151f 55%,#111218 100%)}
+.games-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 auto 34px;max-width:850px}
+.games-eyebrow{font-size:10px;letter-spacing:2px;color:#a78cff;font-weight:700}
+.games-header h1{font:800 clamp(25px,4vw,36px) Manrope,sans-serif;margin:9px 0 7px;letter-spacing:-1px}
+.games-header p{margin:0;color:#9c98ad;font-size:13px}
+.games-back,.game-back-link{border:1px solid #393447;background:#211e2c;color:#c9b9ff;border-radius:10px;padding:10px 14px;font-size:11px}
+.game-cards{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.game-card{min-height:220px;padding:24px;text-align:left;border:1px solid #393347;border-radius:19px;background:linear-gradient(145deg,#242033,#1b1b26);display:flex;flex-direction:column;align-items:flex-start;transition:.2s}
+.game-card:hover{transform:translateY(-3px);border-color:#8062c8;background:linear-gradient(145deg,#302743,#20202d)}
+.game-art{font-size:34px;margin-bottom:20px;letter-spacing:5px}
+.game-card strong{font:700 17px Manrope,sans-serif}
+.game-card small{color:#9994aa;font-size:11px;margin-top:8px}
+.game-play{margin-top:auto;padding-top:22px;color:#b9a2ff;font-size:12px;font-weight:700}
+.game-play span{margin-left:5px}
+.game-stage{max-width:500px;margin:0 auto;text-align:center;padding:8px 0 30px}
+.game-back-link{display:block;margin:0 0 24px}
+.game-stage h2{font:800 24px Manrope,sans-serif;margin:0 0 8px}
+.game-status{color:#aaa4bb;font-size:13px;margin:0 0 22px}
+.tic-board{width:min(100%,330px);margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tic-cell{aspect-ratio:1;border:1px solid #40384f;border-radius:15px;background:#211f2c;font-size:clamp(34px,7vw,54px);font-weight:700;color:#c4adff}
+.tic-cell:hover{background:#302940}
+.tic-o{color:#70d9c0}.tic-x{color:#bd9aff}
+.game-primary{border:0;border-radius:11px;padding:12px 20px;background:linear-gradient(135deg,#9876ff,#6745dc);font-size:12px;font-weight:700;box-shadow:0 6px 20px #7958e733}
+.rps-choices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}
+.rps-choices button{width:112px;height:112px;border:1px solid #40384f;border-radius:17px;background:#211f2c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:12px}
+.rps-choices button:hover{border-color:#9876ff;background:#302940}
+.rps-choices button span{font-size:34px}
+.rps-result{padding:16px;margin:0 auto 20px;max-width:330px;border:1px solid #40384f;border-radius:13px;background:#211f2c;font-size:13px}
+.rps-result p{color:#bdb6cb;margin:7px 0 0}
+@media(max-width:650px){.games-page{padding:28px 17px}.games-header{flex-direction:column}.game-cards{grid-template-columns:1fr}.game-card{min-height:180px}.games-back{padding:9px 12px}}
