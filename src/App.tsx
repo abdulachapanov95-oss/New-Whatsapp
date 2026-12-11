@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  Archive, Bell, Check, CheckCheck, CirclePlus, Image, Menu, MessageCircle,
+  Archive, Bell, Check, CheckCheck, CirclePlus, Gamepad2, Image, Menu, MessageCircle,
   MoreHorizontal, Paperclip, Phone, Search, Send, Settings, Smile, Users,
   Video, X
 } from "lucide-react";
@@ -33,6 +33,13 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [draft, setDraft] = useState("");
   const [mobileChat, setMobileChat] = useState(false);
+  const [gamesOpen, setGamesOpen] = useState(false);
+  const [game, setGame] = useState<"menu" | "tic" | "rps">("menu");
+  const [tic, setTic] = useState<(string | null)[]>(Array(9).fill(null));
+  const [ticTurn, setTicTurn] = useState("X");
+  const [rpsChoice, setRpsChoice] = useState("");
+  const [rpsResult, setRpsResult] = useState("");
+  const [rpsScore, setRpsScore] = useState({ you: 0, bot: 0, draw: 0 });
   const [messages, setMessages] = useState<Record<number, Message[]>>({
     1: [
       { id: 1, text: "Привет! Как дела?", time: "12:35", mine: false },
@@ -61,6 +68,20 @@ export default function App() {
   }
 
   const activeMessages = messages[activeId] ?? [];
+  const ticWinner = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].map(([a,b,c]) => tic[a] && tic[a] === tic[b] && tic[a] === tic[c] ? tic[a] : null).find(Boolean);
+  const ticDraw = !ticWinner && tic.every(Boolean);
+  function playTic(index: number) {
+    if (tic[index] || ticWinner || ticDraw) return;
+    const next = [...tic]; next[index] = ticTurn; setTic(next); setTicTurn(ticTurn === "X" ? "O" : "X");
+  }
+  function resetTic() { setTic(Array(9).fill(null)); setTicTurn("X"); }
+  function playRps(choice: string) {
+    const choices = ["Камень", "Ножницы", "Бумага"];
+    const bot = choices[Math.floor(Math.random() * choices.length)];
+    const win = choice === bot ? "Ничья!" : (choices.indexOf(choice) - choices.indexOf(bot) + 3) % 3 === 2 ? "Ты выиграл! 🎉" : "Компьютер выиграл";
+    setRpsChoice(choice); setRpsResult(`${win} Компьютер выбрал: ${bot}.`);
+    setRpsScore(s => ({ you: s.you + (win.startsWith("Ты") ? 1 : 0), bot: s.bot + (win.startsWith("Компьютер") ? 1 : 0), draw: s.draw + (win.startsWith("Ничья") ? 1 : 0) }));
+  }
 
   return (
     <main className="app-shell">
@@ -88,10 +109,22 @@ export default function App() {
           ))}
           {visibleChats.length === 0 && <p className="empty-search">Ничего не найдено</p>}
         </nav>
-        <footer className="sidebar-footer"><button><Archive size={17} /> Архив</button><button><Users size={17} /> Контакты</button><button><Bell size={17} /> Уведомления</button></footer>
+        <footer className="sidebar-footer"><button onClick={() => { setGamesOpen(true); setGame("menu"); setMobileChat(true); }}><Gamepad2 size={17} /> Игры</button><button><Users size={17} /> Контакты</button><button><Bell size={17} /> Уведомления</button></footer>
       </aside>
 
       <section className={`conversation ${mobileChat ? "conversation-visible" : ""}`}>
+        {gamesOpen ? <div className="games-page">
+          <header className="games-header"><div><span className="games-eyebrow">NEW WHATSAPP ARCADE</span><h1>Игровая комната 🎮</h1><p>Немного отдыха прямо в мессенджере</p></div><button className="games-back" onClick={() => { setGamesOpen(false); setMobileChat(false); }}>Вернуться в чаты</button></header>
+          {game === "menu" ? <div className="game-cards">
+            <button className="game-card" onClick={() => setGame("tic")}><span className="game-art">⭕ ❌</span><strong>Крестики-нолики</strong><small>Сыграй вдвоём на одном устройстве</small><span className="game-play">Играть <span>→</span></span></button>
+            <button className="game-card" onClick={() => setGame("rps")}><span className="game-art">✊ ✋ ✌️</span><strong>Камень, ножницы, бумага</strong><small>Сразись с компьютером</small><span className="game-play">Играть <span>→</span></span></button>
+          </div> : <div className="game-stage">
+            <button className="game-back-link" onClick={() => setGame("menu")}>← Все игры</button>
+            {game === "tic" ? <><h2>Крестики-нолики</h2><p className="game-status">{ticWinner ? `Победили ${ticWinner}!` : ticDraw ? "Ничья!" : `Ход игрока ${ticTurn}`}</p><div className="tic-board">{tic.map((cell, i) => <button key={i} className={`tic-cell ${cell === "X" ? "tic-x" : "tic-o"}`} onClick={() => playTic(i)}>{cell}</button>)}</div><button className="game-primary" onClick={resetTic}>↻ Новая игра</button></> :
+            <><h2>Камень, ножницы, бумага</h2><p className="game-status">Твой счёт: {rpsScore.you} · Компьютер: {rpsScore.bot} · Ничьи: {rpsScore.draw}</p><div className="rps-choices">{[["Камень","✊"],["Ножницы","✌️"],["Бумага","✋"]].map(([name,emoji]) => <button key={name} onClick={() => playRps(name)}><span>{emoji}</span>{name}</button>)}</div>{rpsResult && <div className="rps-result"><strong>{rpsChoice}</strong><p>{rpsResult}</p></div>}<button className="game-primary" onClick={() => {setRpsChoice("");setRpsResult("");setRpsScore({you:0,bot:0,draw:0});}}>Сбросить счёт</button></>}
+          </div>}
+        </div> : <>
+
         <header className="conversation-header">
           <button className="icon-button mobile-back" onClick={() => setMobileChat(false)} aria-label="Назад"><Menu size={20} /></button>
           <div className={`avatar avatar-${activeChat.color}`}>{activeChat.initials}</div>
