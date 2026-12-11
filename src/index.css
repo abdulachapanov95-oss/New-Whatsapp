@@ -26,6 +26,7 @@ button{color:inherit;cursor:pointer}
 .profile-copy{display:flex;flex-direction:column;gap:3px;flex:1}.profile-copy strong{font-size:13px}.profile-copy span,.conversation-person span{font-size:11px;color:#8f8da0}
 .search-wrap{height:42px;margin:2px 17px 22px;padding:0 12px;display:flex;align-items:center;gap:9px;border:1px solid #30303d;background:#1d1e28;border-radius:11px;color:#89889a}
 .search-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#eee;font-size:12px}.search-wrap kbd{font-size:9px;color:#777587;border:1px solid #393947;border-radius:5px;padding:3px 5px}
+.games-shortcut{width:calc(100% - 24px);margin:10px 12px 14px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #554276;border-radius:13px;background:linear-gradient(110deg,#302544,#211d30);color:#e8ddff;cursor:pointer}.games-shortcut>svg{color:#b99cff}.games-shortcut span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.games-shortcut strong{font-size:13px}.games-shortcut small{font-size:10px;color:#aaa0bd}.games-shortcut-arrow{font-size:19px;color:#b99cff}
 .section-heading{display:flex;justify-content:space-between;align-items:center;padding:0 20px 10px;font-size:9px;letter-spacing:1.2px;color:#777587;font-weight:700}
 .text-button{border:0;background:none;color:#a78cff;font-size:10px;letter-spacing:0}
 .chat-list{padding:0 9px;overflow:auto;flex:1}
